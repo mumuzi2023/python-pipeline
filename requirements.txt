@@ -1,0 +1,4 @@
+# requirements.txt
+rq
+redis
+pandas

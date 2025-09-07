@@ -1,18 +1,17 @@
 # task_a.py
-# 功能：创建一个文件，并写入一行文字。
-# 假设 `output_path` 变量会由执行环境注入。
+import pandas as pd
 
-print("--- 任务 A 开始执行 ---")
+# RESOURCES 是由 Worker 从当前会话注入的、包含所有受保护资源的对象
+main_db_pool = RESOURCES.get('main_db')
 
-# 尝试导入 'requests' 包，我们在运行前会先安装它
-import requests
-print(f"任务 A: 成功导入 requests 包，版本: {requests.__version__}")
+if main_db_pool:
+    conn = main_db_pool.get_connection()
+    print(f"[Task A] 成功从受保护的资源中获取到连接: {conn}")
 
-# 定义输出内容
-content_to_write = "你好，这里是任务A。\n"
+print("[Task A] 正在创建一个Pandas DataFrame...")
+data = {'id': [i for i in range(5)], 'value': [i * i for i in range(5)]}
+df = pd.DataFrame(data)
 
-with open(output_path, 'w', encoding='utf-8') as f:
-    f.write(content_to_write)
-
-print(f"任务 A: 已将内容写入到文件 '{output_path}'")
-print("--- 任务 A 执行完毕 ---")
+# 这是新的输出方式：将结果赋给 `return_value`
+return_value = df
+print(f"[Task A] 已生成DataFrame，并赋值给 return_value。")
